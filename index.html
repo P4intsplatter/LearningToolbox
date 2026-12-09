@@ -55,7 +55,7 @@
       <h3>Using a tool</h3>
       <p>Press <strong>Open tool</strong>, then type in your grades. The results update as you type.</p>
       <h3>Saving a copy</h3>
-      <p>You can <strong>Download</strong> a copy that works offline, without internet.<br>A saved copy won&rsquo;t update itself, though, so if something doesn't work check back here for a newer version.</p>
+      <p>Some tools have a <strong>Download</strong> button so you can keep a copy that works offline, without internet.<br>A saved copy won&rsquo;t update itself, though, so if something doesn't work check back here for a newer version.</p>
       <h3>Something not working?</h3>
       <p>Make sure you're using the current version of Chrome, Edge, Safari or Firefox. If it still doesn&rsquo;t work, let your teacher know what happened and which device and browser you were using. &#x1F60A;</p>
     </div>
@@ -134,8 +134,9 @@ async function initAnalytics(){
 }
 function card(t){
   const open = el("a", {class:"btn primary", href:t.file + "?v=" + encodeURIComponent(t.version), text:"Open tool"});
-  const dl = el("button", {class:"btn secondary", type:"button", text:"Download"});
-  dl.addEventListener("click", () => download(t, dl));
+  // Set "download": false on a tool in tools.json to hide its Download button
+  const dl = t.download === false ? null : el("button", {class:"btn secondary", type:"button", text:"Download"});
+  if (dl) dl.addEventListener("click", () => download(t, dl));
   ["click","auxclick"].forEach(ev => open.addEventListener(ev, () => track("open", t.id, t.version)));
   const cat = el("p",{class:"cat",text:t.category});
   const tag = t.status ? el("span",{class:"badge badge-top",text:t.status}) : el("div",{class:"slot"});
@@ -155,7 +156,7 @@ function card(t){
     t.note ? el("p",{class:"note-line"}, el("span",{class:"note-star","aria-hidden":"true",text:"\u2605"}), el("span",{text:t.note})) : el("div",{class:"slot"}),
     tag,
     el("p",{class:"meta",text:"Version " + t.version + ", updated " + fmtDate(t.updated)}),
-    el("div",{class:"actions"}, open, dl)
+    el("div",{class:"actions"}, ...[open, dl].filter(Boolean))
   );
   return c;
 }
