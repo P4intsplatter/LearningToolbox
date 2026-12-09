@@ -1,5 +1,5 @@
 {
-  "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfUUYVkkGoX20f60YXJ6xwRCtOhG7NxT2mxwezO7k5klyEzng/formResponse",
+  "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdEwzzgNCgK1qlUAdG5RztShIDyl2COpxSSFwmUZsbHMbQDmA/formResponse",
   "fields": {
     "tool": "entry.1700762835",
     "action": "entry.1199882897",
@@ -9,9 +9,7 @@
     "source": "entry.180057375",
     "visitor": "entry.1877242742"
   },
-  "trackSearchText": true,
+  "trackSearchText": false,
   "dateOrder": "MDY",
-  "usageCsv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSjeCclvXsIqIsFE-EKbu748clawWoHy9cNA-w_N6B2dL1HBxVn55pXaIJ7B4SsqUl_CufSsel6oKum/pub?gid=667808746&single=true&output=csv",
-  "feedbackCsv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSC4BYDSCiWmos99X5YMaK0DPGoOMdSzv-2WSZK9rQ9wf2Njifuv6hhIh9NvkdZhjOwKB1-oMMwQ0ci/pub?gid=1603438269&single=true&output=csv",
-  "feedbackSheetUrl": ""
+  "usageCsv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSsrB33R6zSyZ95vCu0trJLNo0iSNwcZPcyQEOpUmyR794rJGQOtqhMspGfFdrpet48u_8avOJzpH0j/pub?output=csv"
 }

@@ -1,125 +1,20 @@
 {
   "site": {
-    "title": "PLC Power Tools"
+    "title": "Learning Toolbox"
   },
   "tools": [
     {
-      "id": "plc-test-analysis",
-      "toolbox": "plc",
-      "title": "PLC Test Analysis",
-      "description": "Reads your test export and the test PDF to find the most-missed questions, then generates a reteach report for your team.",
-      "category": "Data Tools",
-      "file": "tools/plc-test-analysis.html",
-      "version": "4.11",
-      "updated": "2026-11-22",
+      "id": "exam-score-calculator",
+      "toolbox": "individual",
+      "title": "Exam Score Calculator",
+      "description": "Enter your two nine-weeks grades for up to 7 classes to see the lowest Midterm or Final exam score that will get you a pass, a B, or an A.",
+      "category": "Grades",
+      "file": "tools/exam_score_calculator.html",
+      "version": "1.0",
+      "updated": "2026-12-08",
       "changelog": "First release.",
-      "note": "Use this tool to ID most missed questions.",
-      "icon": "magnifier"
-    },
-    {
-      "id": "question-filler",
-      "toolbox": "booktools",
-      "title": "Eduphoria Question Filler",
-      "description": "Quickly fills an Eduphoria Multiple Choice (or multiple answer) test question with a single copy/paste.",
-      "category": "Content Creation",
-      "file": "tools/question-filler.html",
-      "version": "1.1",
-      "status": "Beta",
-      "updated": "2026-11-26",
-      "changelog": "New!",
-      "note": "Note: currently blocked on CISD computers. Use on personal devices.",
-      "icon": "table_saw"
-    },
-    {
-      "id": "score-merger",
-      "toolbox": "teacher",
-      "title": "Test Score Merger",
-      "description": "Combines test score exports from multiple class sections into one file, so you can analyze all your sections together.",
-      "category": "Data Tools",
-      "file": "tools/score-merger.html",
-      "version": "2.1",
-      "updated": "2026-11-22",
-      "changelog": "First release.",
-      "note": "Use this tool to manage test data from multiple sections.",
-      "icon": "glue"
-    },
-    {
-      "id": "missed-it",
-      "toolbox": "teacher",
-      "title": "Eduphoria Missed It! Generator",
-      "description": "Builds a one-page report for students with the questions they missed, using an Eduphoria export and a blank test PDF.",
-      "category": "Student Feedback",
-      "file": "tools/missed-it.html",
-      "version": "2.6",
-      "updated": "2026-11-22",
-      "changelog": "Early version. Features may change as it’s tested. Working on Cumulative Review.",
-      "note": "Use this tool to tell students what they missed on Eduphoria Tests.",
-      "icon": "hammer"
-    },
-    {
-      "id": "canvas-filler",
-      "toolbox": "booktools",
-      "title": "Canvas Question Filler",
-      "description": "Quickly fills Canvas New Quiz questions with a single bulk copy/paste.",
-      "category": "Content Creation",
-      "file": "tools/canvas-filler.html",
-      "version": "1.0",
-      "updated": "2026-11-26",
-      "status": "Beta",
-      "changelog": "New!",
-      "note": "Note: currently blocked on CISD computers. Use on personal devices.",
-      "icon": "circular_saw"
-    }, 
-    {
-      "id": "accommodation-tracker",
-      "toolbox": "teacher",
-      "title": "Accommodation Report Builder",
-      "description": "Quickly reads eSPED/504 PDFs. NOTE: Bookmarklet currently blocked by IT for security, use a personal device for full tool.",
-      "category": "Student Support",
-      "file": "tools/accommodation-tracker.html",
-      "version": "1.0",
-      "updated": "2026-11-22",
-      "changelog": "Note: currently blocked on CISD computers. Use on personal devices. ",
-      "note": "Use this tool to easily find testing accommodations, and generate Test Day support sheets for teachers.",
-      "icon": "level"
-    },
-    {
-      "id": "nwea-summit",
-      "toolbox": "teacher",
-      "title": "MAP Growth to SummitK12",
-      "description": "Uses MAP reports to identify strengths and weaknesses. These can be used for assigning Remedial or Extensions in SummitK12, as well as used for SPED 3-week surveys.",
-      "category": "Student Support",
-      "file": "tools/nwea-summit.html",
-      "version": "2.0",
-      "status": "Unofficial Bridge",
-      "updated": "2026-11-22",
-      "changelog": "Early Version. May have changes after MOY and EOY MAP tests.",
-       "note": "Use this as part of CISD Science/Summit partnership.",
-      "icon": "pliers"
-    },
-      {
-      "id": "pdf-editor",
-      "toolbox": "junk",
-      "title": "SUPER basic pdf editor",
-      "description": "No more googling for pdf editors. Type, erase, and save.",
-      "category": "Data Tools",
-      "file": "tools/pdf-editor.html",
-      "version": "1.0",
-      "status": "Beta",
-      "updated": "2026-11-22",
-      "changelog": ".",
-      "note": "Use this tool to fill out pdfs!",
-      "icon": "paintbrush"
+      "note": "Nothing you type is saved or sent anywhere. Closing the tab erases it.",
+      "icon": "calculator"
     }
-  ],
-    "feedback": {
-    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSej_Nmfg0_K-MjF7QFP-fe10dDKHizg8wqWH2HG00tAcn8RKg/formResponse",
-    "fields": {
-      "email": "entry.1509675414",
-      "tool": "entry.656782655",
-      "issue": "entry.1476486829",
-      "details": "entry.1517316317"
-    }
-  }
+  ]
 }
-

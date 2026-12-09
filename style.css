@@ -20,7 +20,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none; opacity:.
 nav{display:flex; justify-content:center; flex-wrap:wrap; margin:22px 0 30px; border-top:4px double var(--ink); border-bottom:4px double var(--ink)}
 nav a{padding:10px 26px; font:700 .95rem var(--slab); letter-spacing:.14em; text-transform:uppercase; color:var(--ink); text-decoration:none}
 nav a:hover{color:var(--rust)}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--rust); outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--rust); outline-offset:2px}
 .promise{max-width:62ch; margin:0 auto 44px; text-align:center; font-size:1.15rem}
 .promise b{display:block; font:700 .8rem var(--slab); letter-spacing:.2em; text-transform:uppercase; color:var(--rust); margin-bottom:4px}
 .promise mark{background:linear-gradient(transparent 55%,var(--mark) 55%); color:inherit}
@@ -41,45 +41,30 @@ section{margin-bottom:56px; scroll-margin-top:12px}
 .card{display:flex; flex-direction:column; padding:22px; background:rgba(255,250,235,.5); box-shadow:6px 6px 0 rgba(27,23,19,.2)}
 .head{display:flex; gap:14px; align-items:center; margin-bottom:12px}
 .plate{flex:none; width:70px; height:70px; display:grid; place-items:center; border:3px solid var(--ink); background:var(--paper)}
-.plate svg{width:50px; height:50px; color:var(--ink)}
 .plate img{display:block; width:56px; height:56px; object-fit:contain}
-.k{fill:currentColor} .l{fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round} .pp{fill:none; stroke:var(--paper); stroke-width:2} .pf{fill:var(--paper)}
 .cat{margin:0 0 2px; font:700 .72rem var(--slab); letter-spacing:.14em; text-transform:uppercase; color:var(--rust)}
 .badge{margin-left:8px; padding:1px 7px; background:var(--mark); color:var(--ink)}
 .card h3{margin:0; font:700 1.25rem/1.2 var(--slab)}
 .desc{flex:1; margin:0 0 14px}
-.note-line{margin:0 0 14px; padding:8px 10px; font-size:.9rem; background:rgba(140,47,27,.09); border-left:4px solid var(--rust)}
+.note-line{display:flex; align-items:flex-start; gap:8px; margin:0 0 14px; padding:8px 10px; font-size:.9rem; background:rgba(140,47,27,.09); border-left:4px solid var(--rust)}
+.note-star{flex:none; color:#f2b705; -webkit-text-stroke:1px var(--ink); font-size:1.3em; line-height:1}
 .meta{margin:0 0 14px; font-size:.85rem; color:var(--soft)}
 .actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
 .btn{display:inline-block; padding:9px 16px; font:700 .8rem var(--slab); letter-spacing:.12em; text-transform:uppercase; text-decoration:none; cursor:pointer; border:2px solid var(--ink)}
 .btn.primary{background:var(--ink); color:var(--paper)}
 .btn.secondary{background:transparent; color:var(--ink)}
 .btn:hover{background:var(--rust); border-color:var(--rust); color:var(--paper)}
-.link{font-size:.88rem; color:var(--soft)}
-details{margin-top:14px; padding-top:10px; font-size:.9rem; border-top:1px dashed var(--soft)}
-summary{cursor:pointer; color:var(--soft)}
-details p{margin:8px 0 0}
 .empty,.error{padding:22px; border:2px dashed var(--ink); background:rgba(255,250,235,.5)}
 .prose{max-width:64ch; margin:0 auto}
 .prose h3{margin:22px 0 4px; font:700 1.05rem var(--slab); letter-spacing:.06em; text-transform:uppercase}
 .prose p{margin:0}
 footer{padding-top:18px; text-align:center; font-size:.9rem; color:var(--soft); border-top:4px double var(--ink)}
 @media (prefers-reduced-motion:no-preference){.btn,.chip{transition:background .15s, transform .15s, box-shadow .15s}}
-.back{display:inline-block; margin-bottom:18px; font:700 .85rem var(--slab); letter-spacing:.12em; text-transform:uppercase; color:var(--ink); text-decoration:none}
-.back:hover{color:var(--rust)}
-.form{max-width:640px; margin:0 auto 40px; padding:28px}
-.field{margin-bottom:22px}
-.field label{display:block; margin-bottom:6px; font:700 .8rem var(--slab); letter-spacing:.14em; text-transform:uppercase}
-.field .hint{display:block; margin-top:4px; font-size:.85rem; color:var(--soft)}
-.field input,.field select,.field textarea{width:100%; padding:10px 12px; font:inherit; color:var(--ink); background:rgba(255,250,235,.75); border:2px solid var(--ink); border-radius:0}
-.field textarea{min-height:170px; resize:vertical}
-.hp{position:absolute; left:-9999px}
-.thanks{text-align:center}
-.thanks h2{font:700 1.5rem var(--slab); text-transform:uppercase; letter-spacing:.08em; margin:0 0 8px}
 [hidden]{display:none !important}
 
 /* ---- Toolboxes ---- */
-#tools > .sec{font-size:calc(1.6rem + 2pt)}
+#tools > .sec{font-size:34px; color:#683512}
+#about > .sec{color:#5c3610}
 .box-title{margin:0 0 20px; font:700 1.2rem var(--slab); letter-spacing:.08em; text-transform:uppercase; color:var(--brown)}
 .box-sub{margin-left:10px; font:italic 400 .95rem var(--body); letter-spacing:0; text-transform:none; color:var(--soft)}
 /* Woodgrain plank divider */
@@ -101,3 +86,12 @@ footer{padding-top:18px; text-align:center; font-size:.9rem; color:var(--soft); 
   .card{display:grid; grid-template-rows:subgrid; grid-row:span 6; row-gap:0; margin-bottom:26px}
   .card .actions{align-self:start}
 }
+
+/* ---- Home page extras ---- */
+.banner{padding:34px 20px; text-align:center}
+.banner h1{margin:0; font:700 clamp(2rem,7vw,3.6rem)/1.1 var(--slab); letter-spacing:.08em; text-transform:uppercase}
+.banner p{margin:10px 0 0; font:italic 1.2rem var(--body); color:var(--soft)}
+.center{text-align:center}
+.prose .tagline{margin-top:16px}
+.fineprint{margin:0 0 12px; font-size:12px}
+.badge-top{display:block; width:fit-content; margin:0 0 10px; padding:1px 7px; font:700 .72rem var(--slab); letter-spacing:.14em; text-transform:uppercase}

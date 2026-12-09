@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>PLC Power Tools Stats</title><link rel="stylesheet" href="style.css">
+<title>Learning Toolbox Stats</title><link rel="stylesheet" href="style.css">
 <style>
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:0 0 28px}
 .kpi{padding:14px;text-align:center;background:rgba(255,250,235,.5);border:3px solid var(--ink)}
@@ -12,9 +12,9 @@ th{font:700 .75rem var(--slab);letter-spacing:.1em;text-transform:uppercase}.n{t
 h3.h{margin:0 0 8px;font:700 .95rem var(--slab);letter-spacing:.08em;text-transform:uppercase;color:var(--brown)}
 .controls label{font:700 .75rem var(--slab);letter-spacing:.1em;text-transform:uppercase}
 .controls input,.controls select{padding:7px;font:inherit;border:2px solid var(--brown);background:rgba(255,250,235,.6)}
-.fb{padding:8px 0;border-bottom:1px dashed var(--soft);font-size:.9rem}.tbl{overflow-x:auto}
+.tbl{overflow-x:auto}
 </style></head><body><div class="wrap">
-<h2 class="sec">Power Tools Stats</h2>
+<h2 class="sec">Learning Toolbox Stats</h2>
 <div class="controls">
 <label>From <input type="date" id="from"></label><label>To <input type="date" id="to"></label>
 <label>Tool <select id="tool"><option value="">All tools</option></select></label>
@@ -26,12 +26,11 @@ h3.h{margin:0 0 8px;font:700 .95rem var(--slab);letter-spacing:.08em;text-transf
 <div class="cols"><div><h3 class="h">Visits by device</h3><div id="b-device"></div></div><div><h3 class="h">Visits by browser</h3><div id="b-browser"></div></div>
 <div><h3 class="h">Where visits come from</h3><div id="b-source"></div></div><div><h3 class="h">New vs returning</h3><div id="b-visitor"></div></div>
 <div><h3 class="h">Searches</h3><div id="b-search"></div></div><div><h3 class="h">Searches with no results</h3><div id="b-nomatch"></div></div></div>
-<h3 class="h">Feedback</h3><div id="fb"></div>
 <p class="meta">Counts are button clicks on the main page and refresh about every 5 minutes. Anonymous data only.</p>
 </div>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let CFG={},TITLES={},U=[],F=[];
+let CFG={},TITLES={},U=[];
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function csv(t){const r=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);r.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);r.push(row)}return r}
 function pd(s){const m=s.match(/(\d+)\/(\d+)\/(\d+)/);if(m){const a=+m[1],b=+m[2],dmy=CFG.dateOrder==="DMY";return new Date(+m[3],(dmy?b:a)-1,dmy?a:b)}const d=new Date(s);return isNaN(d)?null:d}
@@ -41,16 +40,13 @@ const tally=(rows,key)=>rows.reduce((m,o)=>{const k=o[key]||"(blank)";m[k]=(m[k]
 function bars(m){const e=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=e[0]?e[0][1]:1;return e.length?e.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${Math.max(4,v/mx*140)}px"></i><em>${v}</em></div>`).join(""):"<p class='meta'>No data yet.</p>"}
 function render(){
  const t=$("tool").value,all=U.filter(inR),sel=t?all.filter(o=>o.tool===t):all,by=a=>sel.filter(o=>o.action===a),vis=all.filter(o=>o.action==="visit");
- $("kpis").innerHTML=[["Site visits",vis.length],["Tool opens",by("open").length],["Downloads",by("download").length],["Failed downloads",by("download_failed").length],["Feedback clicks",by("feedback_click").length]].map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
+ $("kpis").innerHTML=[["Site visits",vis.length],["Tool opens",by("open").length],["Downloads",by("download").length],["Failed downloads",by("download_failed").length]].map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
  const ids=[...new Set([...Object.keys(TITLES),...all.map(o=>o.tool)])].filter(x=>x&&x!=="index"&&(!t||x===t));
- $("tools").innerHTML="<table><tr><th>Tool</th><th class=n>Opens</th><th class=n>Downloads</th><th class=n>Failed</th><th class=n>Feedback clicks</th><th>Last used</th></tr>"+ids.map(id=>{const r=all.filter(o=>o.tool===id),c=a=>r.filter(o=>o.action===a).length,l=r.filter(o=>o.action==="open"||o.action==="download").map(o=>o._d).sort((a,b)=>b-a)[0];return`<tr><td>${esc(TITLES[id]||id)}</td><td class=n>${c("open")}</td><td class=n>${c("download")}</td><td class=n>${c("download_failed")}</td><td class=n>${c("feedback_click")}</td><td>${l?l.toLocaleDateString():"-"}</td></tr>`}).join("")+"</table>";
+ $("tools").innerHTML="<table><tr><th>Tool</th><th class=n>Opens</th><th class=n>Downloads</th><th class=n>Failed</th><th>Last used</th></tr>"+ids.map(id=>{const r=all.filter(o=>o.tool===id),c=a=>r.filter(o=>o.action===a).length,l=r.filter(o=>o.action==="open"||o.action==="download").map(o=>o._d).sort((a,b)=>b-a)[0];return`<tr><td>${esc(TITLES[id]||id)}</td><td class=n>${c("open")}</td><td class=n>${c("download")}</td><td class=n>${c("download_failed")}</td><td>${l?l.toLocaleDateString():"-"}</td></tr>`}).join("")+"</table>";
  ["device","browser","source","visitor"].forEach(k=>$("b-"+k).innerHTML=bars(tally(vis,k)));
  $("b-search").innerHTML=bars(tally(all.filter(o=>o.action==="search"),"detail"));
  $("b-nomatch").innerHTML=bars(tally(all.filter(o=>o.action==="search_nomatch"),"detail"));
- const fr=F.filter(inR);
- if(!CFG.feedbackCsv)$("fb").innerHTML=CFG.feedbackSheetUrl?`<p><a class="btn primary" href="${esc(CFG.feedbackSheetUrl)}" target="_blank" rel="noopener">Open feedback sheet</a></p>`:"<p class='meta'>Feedback not linked yet (see analytics.json).</p>";
- else{const kt=Object.keys(F[0]||{}),col=re=>kt.find(k=>re.test(k)&&!/email|timestamp/.test(k));const ct=col(/tool/),ci=col(/issue|type|problem/),cd=col(/detail|message|comment|feedback/);
-  $("fb").innerHTML=`<p><b>${fr.length}</b> submissions in range.</p><div class="cols"><div>${bars(tally(fr,ct))}</div><div>${bars(tally(fr,ci))}</div></div>`+fr.slice().sort((a,b)=>b._d-a._d).slice(0,10).map(o=>`<div class="fb"><b>${esc(TITLES[o[ct]]||o[ct])}</b> · ${esc(o[ci])} · ${o._d.toLocaleDateString()}<br>${esc((o[cd]||"").slice(0,240))}</div>`).join("")}
+
 }
 function exTxt(){let on=false;try{on=localStorage.getItem("plc_notrack")==="1"}catch(e){}$("ex").textContent=on?"✓ This browser is excluded (click to include)":"Exclude this browser from tracking"}
 $("ex").onclick=()=>{try{localStorage.getItem("plc_notrack")==="1"?localStorage.removeItem("plc_notrack"):localStorage.setItem("plc_notrack","1")}catch(e){}exTxt()};
@@ -63,6 +59,5 @@ document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>setDays(+b.datase
  setDays(30);
  if(!CFG.usageCsv){$("msg").textContent="Setup needed: add the published CSV link as usageCsv in analytics.json.";return}
  try{U=await load(CFG.usageCsv)}catch(e){$("msg").textContent="Couldn't load the usage data. Check the usageCsv link.";return}
- if(CFG.feedbackCsv)try{F=await load(CFG.feedbackCsv)}catch(e){CFG.feedbackCsv="";$("msg").textContent="Couldn't load feedback data."}
  render()})();
 </script></body></html>
