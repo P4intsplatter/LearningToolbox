@@ -15,6 +15,7 @@
       "changelog": "First release.",
       "note": "Nothing you type is saved or sent anywhere. Closing the tab erases it.",
       "icon": "calculator"
+      "download": false
     }
   ]
 }
