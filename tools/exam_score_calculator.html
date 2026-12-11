@@ -156,7 +156,7 @@ button:active{box-shadow:none;transform:translate(1px,1px)}
 
   function field(cls, label, i){
     var el = document.createElement("input");
-    el.type = "text"; el.inputMode = "decimal"; el.className = cls;
+    el.type = "text"; el.className = cls;
     el.setAttribute("autocomplete","off"); el.setAttribute("autocapitalize","off");
     el.setAttribute("autocorrect","off"); el.spellcheck = false;
     el.setAttribute("aria-label", label + ", class " + (i+1));
@@ -170,6 +170,7 @@ button:active{box-shadow:none;transform:translate(1px,1px)}
       var cls = field("cls","Class name",i); cls.setAttribute("maxlength","40"); cls.placeholder = "Class " + (i+1);
       var g1 = field("g1","1st nine weeks grade",i);
       var g2 = field("g2","2nd nine weeks grade",i);
+      g1.inputMode = "decimal"; g2.inputMode = "decimal";
       var res = document.createElement("div"); res.className = "res"; res.setAttribute("aria-live","polite");
       [per, cls, g1, g2, res].forEach(function(n){ row.appendChild(n); });
       host.appendChild(row);
